@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Pribadi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f9ff;
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: white;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .profile-photo span {
+            font-size: 50px;
+        }
+
+        .header h1 {
+            color: white;
+            margin: 0 0 8px 0;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #e0f2fe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+
+        .contact-icon span {
+            font-size: 24px;
+        }
+
+        .contact-label {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .contact-value {
+            margin: 5px 0 0 0;
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: #0ea5e9;
+            font-size: 24px;
+            margin: 0 0 25px 0;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .data-card {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .data-card:nth-child(even) {
+            border-left-color: #06b6d4;
+        }
+
+        .data-label {
+            margin: 0 0 8px 0;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .data-value {
+            margin: 0;
+            color: #0f172a;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .education-card {
+            background-color: #f8fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .education-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .education-header h3 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .education-year {
+            background-color: #0ea5e9;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .education-card:last-child .education-year {
+            background-color: #06b6d4;
+        }
+
+        .education-institution {
+            margin: 0;
+            color: #0ea5e9;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .education-card:last-child .education-institution {
+            color: #06b6d4;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .skill-badge {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            color: #0369a1;
+            font-size: 24px;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+        }
+
+        .about-section p {
+            margin: 0;
+            color: #0c4a6e;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .education-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="profile-photo">
+                <span>D</span>
+            </div>
+            <h1>dexx</h1>
+            <p>Graphic Designer</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            
+            <!-- Kontak -->
+            <div class="contact-section">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span>📧</span>
+                    </div>
+                    <p class="contact-label">Email</p>
+                    <p class="contact-value">dex@email.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span>📱</span>
+                    </div>
+                    <p class="contact-label">Telepon</p>
+                    <p class="contact-value">+621234567890</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <span>📍</span>
+                    </div>
+                    <p class="contact-label">Lokasi</p>
+                    <p class="contact-value">Jakarta</p>
+                </div>
+            </div>
+
+            <!-- Data Pribadi -->
+            <div class="section">
+                <h2 class="section-title">Data Pribadi</h2>
+                
+                <div class="data-grid">
+                    <div class="data-card">
+                        <p class="data-label">NAMA LENGKAP</p>
+                        <p class="data-value">Dex</p>
+                    </div>
+                    
+                    <div class="data-card">
+                        <p class="data-label">TEMPAT, TGL LAHIR</p>
+                        <p class="data-value">Surabaya, 10 Juli 1997</p>
+                    </div>
+                    
+                    <div class="data-card">
+                        <p class="data-label">JENIS KELAMIN</p>
+                        <p class="data-value">Laki-laki</p>
+                    </div>
+                    
+                    <div class="data-card">
+                        <p class="data-label">AGAMA</p>
+                        <p class="data-value">Islam</p>
+                    </div>
+                    
+                    <div class="data-card">
+                        <p class="data-label">STATUS</p>
+                        <p class="data-value">Belum Menikah</p>
+                    </div>
+                    
+                    <div class="data-card">
+                        <p class="data-label">ALAMAT</p>
+                        <p class="data-value">Jl. Pemuda No. 88</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pendidikan -->
+            <div class="section">
+                <h2 class="section-title">Pendidikan</h2>
+                
+                <div class="education-card">
+                    <div class="education-header">
+                        <h3>S1 Desain Grafis</h3>
+                        <span class="education-year">2015 - 2019</span>
+                    </div>
+                    <p class="education-institution">Universitas Jakarta</p>
+                </div>
+
+                <div class="education-card">
+                    <div class="education-header">
+                        <h3>SMA Negeri 10 Surabaya</h3>
+                        <span class="education-year">2012 - 2015</span>
+                    </div>
+                    <p class="education-institution">Jurusan IPA</p>
+                </div>
+            </div>
+
+            <!-- Keahlian -->
+            <div class="section">
+                <h2 class="section-title">Keahlian</h2>
+                
+                <div class="skills-container">
+                    <span class="skill-badge">Adobe Photoshop</span>
+                    <span class="skill-badge">Adobe Illustrator</span>
+                    <span class="skill-badge">CorelDRAW</span>
+                    <span class="skill-badge">Figma</span>
+                    <span class="skill-badge">Canva</span>
+                    <span class="skill-badge">Typography</span>
+                </div>
+            </div>
+
+            <!-- Tentang Saya -->
+            <div class="about-section">
+                <h2>Tentang Saya</h2>
+                <p>
+                    Seorang desainer grafis yang passionate dalam menciptakan visual yang menarik dan komunikatif. Memiliki pengalaman 4 tahun dalam industri kreatif dengan fokus pada branding dan media digital. Senang belajar hal baru dan bekerja dalam tim.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Dex - Terima kasih telah mengunjungi biodata saya ✨</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
